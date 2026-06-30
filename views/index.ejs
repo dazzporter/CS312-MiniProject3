@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Feed</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Blog Feed</h1>
+            <p>Welcome, <%= user.userName %>! <a href="/signout">Sign Out</a></p>
+        </header>
+
+        <% if (error) { %>
+            <div class="message error">
+                <p><%= error %></p>
+            </div>
+        <% } %>
+
+        <div class="create-post">
+            <h2>Create New Post</h2>
+            <form action="/create" method="POST">
+                <div class="form-group">
+                    <label for="title">Title:</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="body">Content:</label>
+                    <textarea id="body" name="body" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Create Post</button>
+            </form>
+        </div>
+
+        <div class="blog-list">
+            <h2>All Posts</h2>
+            <% if (blogs.length === 0) { %>
+                <p>No posts yet. Be the first to create one!</p>
+            <% } else { %>
+                <% blogs.forEach(blog => { %>
+                    <div class="blog-post">
+                        <h3><%= blog.title %></h3>
+                        <p class="meta">By <%= blog.creator_name %> on <%= new Date(blog.date_created).toLocaleString() %></p>
+                        <p class="content"><%= blog.body %></p>
+                        <% if (blog.creator_user_id === user.userId) { %>
+                            <div class="actions">
+                                <a href="/edit/<%= blog.blog_id %>" class="btn-edit">Edit</a>
+                                <form action="/delete/<%= blog.blog_id %>" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn-delete">Delete</button>
+                                </form>
+                            </div>
+                        <% } %>
+                    </div>
+                <% }); %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
